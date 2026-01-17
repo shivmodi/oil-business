@@ -1,0 +1,146 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if product %}Edit{% else %}New{% endif %} Product - Admin Panel{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if product %}Edit{% else %}New{% endif %} Product</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{% if product %}{{ url_for('admin.product_edit', product_id=product.id) }}{% else %}{{ url_for('admin.product_new') }}{% endif %}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Product Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ product.name if product else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category *</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="mustard" {% if product and product.category == 'mustard' %}selected{% endif %}>Mustard</option>
+                            <option value="groundnut" {% if product and product.category == 'groundnut' %}selected{% endif %}>Groundnut</option>
+                            <option value="sesame" {% if product and product.category == 'sesame' %}selected{% endif %}>Sesame</option>
+                            <option value="coconut" {% if product and product.category == 'coconut' %}selected{% endif %}>Coconut</option>
+                            <option value="sunflower" {% if product and product.category == 'sunflower' %}selected{% endif %}>Sunflower</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4">{{ product.description if product else '' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="image_url" class="form-label">Image URL</label>
+                        <input type="url" class="form-control" id="image_url" name="image_url" 
+                               value="{{ product.image_url if product else '' }}"
+                               placeholder="https://example.com/image.jpg">
+                        <small class="form-text text-muted">Enter a URL to an image of the product.</small>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="availability" name="availability" 
+                               {% if not product or product.availability %}checked{% endif %}>
+                        <label class="form-check-label" for="availability">
+                            Product is available (in stock)
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> {% if product %}Update{% else %}Create{% endif %} Product
+                    </button>
+                    <a href="{{ url_for('admin.products_list') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if product %}
+<!-- Variants Management -->
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Product Variants (Sizes & Prices)</h5>
+            </div>
+            <div class="card-body">
+                <!-- Add New Variant Form -->
+                <form method="POST" action="{{ url_for('admin.variant_add', product_id=product.id) }}" class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" name="size_label" 
+                                   placeholder="Size (e.g., 1L)" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" step="0.01" class="form-control" name="price" 
+                                   placeholder="Price (₹)" required>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-plus"></i> Add Variant
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Existing Variants -->
+                {% if product.variants %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for variant in product.variants %}
+                            <tr>
+                                <td>{{ variant.size_label }}</td>
+                                <td>₹{{ variant.price_rupees }}</td>
+                                <td>
+                                    {% if variant.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="POST" 
+                                          action="{{ url_for('admin.variant_toggle', variant_id=variant.id) }}" 
+                                          class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-{{ 'secondary' if variant.is_active else 'success' }}">
+                                            <i class="bi bi-toggle-{{ 'on' if variant.is_active else 'off' }}"></i>
+                                        </button>
+                                    </form>
+                                    <form method="POST" 
+                                          action="{{ url_for('admin.variant_delete', variant_id=variant.id) }}" 
+                                          class="d-inline"
+                                          onsubmit="return confirm('Delete this variant?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No variants added yet. Add sizes and prices above.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+

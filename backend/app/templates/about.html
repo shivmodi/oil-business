@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - {{ business_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h1 class="text-center mb-5">About {{ business_name }}</h1>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Our Story</h3>
+                    <p class="card-text">
+                        {{ business_name }} has been dedicated to producing the finest cold-pressed oils 
+                        using traditional methods passed down through generations. We believe in purity, 
+                        quality, and the natural goodness that comes from traditional extraction methods.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Our Mill</h3>
+                    <p class="card-text">
+                        Our state-of-the-art mill combines traditional knowledge with modern quality 
+                        control measures. We carefully select premium quality seeds and use cold-press 
+                        extraction to ensure that every drop of oil retains its natural nutrients and flavor.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Quality Assurance</h3>
+                    <p class="card-text">
+                        Every batch of oil undergoes rigorous quality testing to ensure:
+                    </p>
+                    <ul>
+                        <li>Purity and authenticity</li>
+                        <li>No chemical additives</li>
+                        <li>Proper extraction temperature</li>
+                        <li>Freshness and shelf life</li>
+                        <li>Hygienic packaging</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Our Commitment</h3>
+                    <p class="card-text">
+                        We are committed to providing you with the purest, healthiest oils that bring 
+                        authentic taste to your kitchen. Our mission is to preserve traditional methods 
+                        while ensuring the highest standards of quality and hygiene.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

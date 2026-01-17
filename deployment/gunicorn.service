@@ -1,0 +1,47 @@
+# Systemd Service File for Gunicorn
+# Place this file in /etc/systemd/system/gunicorn-oil-business.service
+# 
+# Instructions:
+# 1. Copy this file: sudo cp gunicorn.service /etc/systemd/system/gunicorn-oil-business.service
+# 2. Edit the file: sudo nano /etc/systemd/system/gunicorn-oil-business.service
+# 3. Update paths (User, WorkingDirectory, ExecStart) to match your setup
+# 4. Reload systemd: sudo systemctl daemon-reload
+# 5. Enable service: sudo systemctl enable gunicorn-oil-business
+# 6. Start service: sudo systemctl start gunicorn-oil-business
+# 7. Check status: sudo systemctl status gunicorn-oil-business
+
+[Unit]
+Description=Gunicorn instance to serve Oil Business Flask App
+After=network.target
+
+[Service]
+# User to run the service as (change 'youruser' to your actual username)
+User=youruser
+Group=www-data
+
+# Working directory (path to your project)
+WorkingDirectory=/home/youruser/oil_business/backend
+
+# Path to virtual environment Python
+# If using virtual environment:
+ExecStart=/home/youruser/oil_business/backend/venv/bin/gunicorn --workers 4 --bind unix:/home/youruser/oil_business/backend/gunicorn.sock --timeout 60 run:app
+
+# If NOT using virtual environment (system Python):
+# ExecStart=/usr/bin/gunicorn --workers 4 --bind unix:/home/youruser/oil_business/backend/gunicorn.sock --timeout 60 run:app
+
+# Restart service if it crashes
+Restart=always
+RestartSec=3
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Environment variables (optional, if not using .env file)
+# Environment="SECRET_KEY=your-secret-key"
+# Environment="DATABASE_URL=sqlite:///oil_business.db"
+
+[Install]
+WantedBy=multi-user.target
+
+

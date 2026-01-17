@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - {{ business_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+            {% else %}
+            <div class="bg-secondary rounded d-flex align-items-center justify-content-center" 
+                 style="height: 400px;">
+                <i class="bi bi-image text-white" style="font-size: 5rem;"></i>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="mb-3">{{ product.name }}</h1>
+            <p class="text-muted">
+                <span class="badge bg-secondary">{{ product.category|title }}</span>
+                {% if product.availability %}
+                <span class="badge bg-success">In Stock</span>
+                {% else %}
+                <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </p>
+            
+            {% if product.description %}
+            <div class="mb-4">
+                <h4>Description</h4>
+                <p>{{ product.description }}</p>
+            </div>
+            {% endif %}
+            
+            <!-- Variants (Sizes and Prices) -->
+            {% if variant_data %}
+            <div class="mb-4">
+                <h4>Available Sizes & Prices</h4>
+                <div class="list-group">
+                    {% for item in variant_data %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ item.variant.size_label }}</strong>
+                            <span class="text-primary ms-2">₹{{ item.variant.price_rupees }}</span>
+                        </div>
+                        {% if product.availability %}
+                        <a href="{{ item.whatsapp_link }}" 
+                           target="_blank" 
+                           class="btn btn-success btn-sm">
+                            <i class="bi bi-whatsapp"></i> Order on WhatsApp
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                No sizes available for this product.
+            </div>
+            {% endif %}
+            
+            <!-- Benefits Section -->
+            <div class="mb-4">
+                <h4>Benefits</h4>
+                <ul>
+                    <li>100% Pure and Natural</li>
+                    <li>Cold-Pressed Extraction</li>
+                    <li>No Chemicals or Preservatives</li>
+                    <li>Rich in Nutrients</li>
+                    <li>Traditional Extraction Method</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>How to Use</h3>
+            <p>This cold-pressed oil is perfect for cooking, dressing salads, and traditional recipes. 
+            Store in a cool, dry place away from direct sunlight.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
